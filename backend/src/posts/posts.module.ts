@@ -1,0 +1,21 @@
+import { Module, forwardRef } from '@nestjs/common';
+import { TypeOrmModule } from '@nestjs/typeorm';
+import { PostsController } from './posts.controller';
+import { PostsService } from './posts.service';
+import { Post } from './entities/post.entity';
+import { Like } from './entities/like.entity';
+import { Retweet } from './entities/retweet.entity';
+import { UsersModule } from '../users/users.module';
+import { NotificationsModule } from '../notifications/notifications.module';
+
+@Module({
+  imports: [
+    TypeOrmModule.forFeature([Post, Like, Retweet]),
+    forwardRef(() => UsersModule),
+    forwardRef(() => NotificationsModule),
+  ],
+  controllers: [PostsController],
+  providers: [PostsService],
+  exports: [PostsService],
+})
+export class PostsModule {}

@@ -1,0 +1,36 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ripple-light: #4FC3F7;
+  --ripple-default: #29B6F6;
+  --ripple-dark: #0288D1;
+  --ripple-darker: #01579B;
+}
+
+body {
+  @apply bg-white dark:bg-gray-900 text-gray-900 dark:text-white transition-colors;
+  font-size: 16px;
+}
+
+p, span, div {
+  font-size: inherit;
+}
+
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-gray-100 dark:bg-gray-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-ripple-light dark:bg-ripple-dark rounded-full;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  @apply bg-ripple-default dark:bg-ripple-darker;
+}
+
